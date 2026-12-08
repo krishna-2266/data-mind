@@ -61,7 +61,7 @@ async function loadSavedHistory() {
   }
 
   const response = await fetch(
-    'http://localhost:5000/api/analytics/history',
+    `${import.meta.env.VITE_API_URL}/api/analytics/history`,
     {
       headers: {
         Authorization: `Bearer ${session.access_token}`
@@ -191,7 +191,7 @@ const askQuestion = async (text) => {
     }
 
     const response = await fetch(
-      'http://localhost:5000/api/analytics/query',
+      `${import.meta.env.VITE_API_URL}/api/analytics/query`,
       {
         method: 'POST',
         headers: {
@@ -766,7 +766,7 @@ function Insights({
       }
 
       const response = await fetch(
-        'http://localhost:5000/api/analytics/insights',
+        `${import.meta.env.VITE_API_URL}/api/analytics/insights`,
         {
           method: 'POST',
           headers: {
